@@ -1,0 +1,23 @@
+# 仅用于本机开发。复制为 config/application-local.yaml 后启用 local 环境。
+server:
+  address: 127.0.0.1
+spring:
+  datasource:
+    url: ${DONJOY_DB_URL:jdbc:mysql://127.0.0.1:3306/donjoy?serverTimezone=Asia/Shanghai&characterEncoding=utf8}
+    username: ${DONJOY_DB_USER:donjoy}
+    password: ${DONJOY_DB_PASSWORD:}
+  redis:
+    host: ${DONJOY_REDIS_HOST:127.0.0.1}
+    port: ${DONJOY_REDIS_PORT:6379}
+    database: ${DONJOY_REDIS_DATABASE:0}
+    password: ${DONJOY_REDIS_PASSWORD:}
+donjoy:
+  mock-sms: true
+  demo-login: false
+  slots:
+    auto-publish: true
+  # 共享 Redis 时，每个独立 MySQL 环境都应有自己的前缀。同库多实例须使用相同前缀。
+  login:
+    namespace: ${DONJOY_LOGIN_NAMESPACE:}
+  venue:
+    prefix: ${DONJOY_VENUE_PREFIX:donjoy:venue:v1:}

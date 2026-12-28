@@ -1,0 +1,40 @@
+# Local configuration
+.env
+.env.*
+application-local*.yaml
+application-local*.yml
+application-local*.properties
+!donjoy-backend/config/application-local.example.yaml
+*.pem
+*.key
+*.p12
+*.jks
+*.dump
+*.rdb
+hmdp.sql
+
+# Build, test and runtime output
+target/
+node_modules/
+dist/
+coverage/
+logs/
+*.log
+*.log.gz
+*.zip
+*.jar
+*.class
+*.pid
+*.aof
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Internal project notes
+/docs/
+*.md
+!README.md

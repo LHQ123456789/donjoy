@@ -1,0 +1,30 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: donjoy
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DONJOY_DB_URL:jdbc:mysql://localhost:3306/donjoy?serverTimezone=Asia/Shanghai&characterEncoding=utf8}
+    username: ${DONJOY_DB_USER:donjoy}
+    password: ${DONJOY_DB_PASSWORD:}
+  redis:
+    host: ${DONJOY_REDIS_HOST:127.0.0.1}
+    port: ${DONJOY_REDIS_PORT:6379}
+    database: ${DONJOY_REDIS_DATABASE:0}
+    password: ${DONJOY_REDIS_PASSWORD:}
+    connect-timeout: 2s
+    timeout: 2s
+    lettuce:
+      pool:
+        max-active: 10
+        max-idle: 10
+        min-idle: 1
+        time-between-eviction-runs: 10s
+  jackson:
+    default-property-inclusion: non_null
+mybatis-plus:
+  type-aliases-package: dev.donjoy.entity
+donjoy:
+  admin-ids: ${DONJOY_ADMIN_IDS:}
+  mock-sms: false
